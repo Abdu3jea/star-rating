@@ -1,17 +1,30 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import ReactDOM from "react-dom/client";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import { StrictMode, useState } from "react";
+import StarRating from "./StarRating";
+// import "./index.css";
+// import App from "./App";
+function Test() {
+  const [movieRating, setMovieRating] = useState(0);
+  return (
+    <div>
+      <StarRating maxRating={10} color="blue" onSetRating={setMovieRating} />;
+      <p>This movies was rated {movieRating} stars</p>
+    </div>
+  );
+}
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+  <StrictMode>
+    {/* <App />
+     */}
+    <StarRating maxRating={5} />
+    <StarRating
+      maxRating={4}
+      message={["terriable", "good", "amazing", "nice"]}
+    />
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+    <StarRating size={24} color="red" className="test" defaultRating={3} />
+    <Test />
+  </StrictMode>
+);
